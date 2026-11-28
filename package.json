@@ -11,10 +11,12 @@
   "main": "./build/index.js",
   "files": [
     "build",
-    "public/scss",
-    "public/languages",
+    "public",
+    "lib",
     "templates",
-    "plugin.json"
+    "plugin.json",
+    "README.md",
+    "LICENSE"
   ],
   "engines": {
     "node": ">=22.12.0"

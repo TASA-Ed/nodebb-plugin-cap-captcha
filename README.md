@@ -52,10 +52,6 @@ node nodebb build
 - 配置保存在 NodeBB 数据库的 `cap-captcha` 设置中。secret 与其他设置一起存储，**未额外加密**；应保护数据库、备份和管理员权限。
 - 登录验证启用前应确认 Cap 服务可用。服务不可用时不会自动跳过验证；如因此无法登录，可由服务器管理员暂时停用插件恢复访问。
 
-### 从 widget-only 版本升级
-
-旧版 NodeBB `config.json` 中的 `capCaptcha` 配置**不再读取，也不会自动迁移**。升级后请在 ACP 重新填写 endpoint、secret 并启用所需页面，再删除旧配置。这样不会在缺少 secret 时误启用验证或锁住登录。
-
 ## 资源来源 / CDN
 
 | 模式 | 加载方式 |
@@ -80,26 +76,6 @@ Pako: https://static.example.com/cap/pako_inflate.min.js
 - 只使用可信的资源服务器。自定义 widget 与页面代码具有相同权限；CDN 故障不会静默切换来源或绕过验证。
 - jsDelivr 在部分地区可能不可用；需要稳定同源访问时保留默认本地模式。
 
-## 服务端协议与部署
-
-NodeBB 向 `<endpoint>siteverify` 发送 JSON：
-
-```json
-{ "secret": "SERVER_SIDE_SECRET", "response": "CAP_TOKEN" }
-```
-
-Cap 验真成功返回 `{ "success": true }`，并消费该 token。详见 [capd endpoints](https://trycap.dev/guide/capd/#endpoints)。插件不会缓存验真成功结果；登录密码错误后重试也需要新的 token。
-
-浏览器访问跨域 Cap endpoint 时，Cap 服务需允许论坛来源的 CORS。生产环境使用 HTTPS，避免 secret 或 token 在传输中暴露。
-
-严格 CSP 应按 [Cap 官方要求](https://trycap.dev/guide/widget.html#content-security-policy)允许选定脚本来源、WASM 编译（`'wasm-unsafe-eval'`）、`worker-src blob:`，以及 Cap API / 资源域名的连接。插件不自动放宽 CSP；需要 nonce 时，由宿主在 widget 加载前设置 `CAP_CSS_NONCE` / `CAP_SCRIPT_NONCE`。
-
-只连接受信任的 Cap 服务：[instrumentation 可能在页面同源上下文执行](https://trycap.dev/guide/widget.html#pages-with-an-html-injection-bug)。如需 `CAP_ISOLATE`，应由宿主提前设置，并确认 Cap 服务端策略允许隔离模式。
-
-### 保护范围
-
-保护 NodeBB 标准本地登录和注册流程，不拦截第三方 SSO、管理员建号或其他 API 创建用户。接管认证流程、绕过 `filter:login.check` / `filter:register.check` 的插件需要自行集成验真；NodeBB 的旧 `action:auth.overrideLogin` 分支不会触发标准登录检查钩子。
-
 ## 开发与验证
 
 ```sh
@@ -110,26 +86,6 @@ pnpm test       # 隔离的服务端安全与设置回归测试
 pnpm lint
 pnpm pack       # prepack 自动构建
 ```
-
-| 文件 | 职责 |
-| --- | --- |
-| `lib/settings.ts` | 数据库设置、URL 校验、密钥保留/清除及公开配置 |
-| `lib/verify.ts` | 登录注册 token 验真和安全失败处理 |
-| `lib/admin.ts` | ACP 路由、权限及 CSRF 中间件 |
-| `lib/index.ts` / `lib/resources.ts` | 表单扩展及公开资源 URL |
-| `public/admin.ts` / `templates/admin/plugins/cap-captcha.tpl` | ACP 表单和保存交互 |
-| `public/client.ts` / `public/widget.ts` | 资源加载、widget 和表单生命周期 |
-| `public/bootstrap.ts` | 兼容 NodeBB 经典脚本管线的薄 IIFE 加载器 |
-
-加载器中的动态导入由浏览器负责，而不是由 NodeBB 的 Webpack 打包。`webpackIgnore` 标记随 Rolldown 构建产物进入第二阶段构建，避免 Webpack 生成无法解析运行时 URL 的空依赖上下文。
-
-ACP 模块在 `plugin.json.modules` 中注册为 `../admin/plugins/cap-captcha.js`：该路径相对于 NodeBB 的 `src/modules`，必须进入同级 `src/admin/plugins`，才能由 ACP 首屏和 ajaxify 自动加载。若错放在 `src/modules/admin`，保存会退回原生 POST，自定义资源字段也不会响应选择。
-
-登录注册表单的 `label` 保留翻译键，由主题的 `tx(./label)` 翻译；`html` 是直接插入的内容，NodeBB 不会递归解析其中的翻译标记。插件在构造 HTML 前翻译提示并进行 HTML 转义，语言选择与页面一致：优先 `req.query.lang`，否则使用 `res.locals.config.userLang`，未提供配置时读取用户设置（访客使用论坛默认语言）。首屏及 ajaxify 均使用已翻译的 HTML。
-
-回归测试使用隔离的 NodeBB 模块适配器和本地 HTTP 服务，不访问真实论坛数据库。浏览器冒烟使用实际 ACP 模板/模块、NodeBB 原始登录注册模板和 CSS、真实 `jquery-form` 及临时 Cap 服务，验证配置保存、密钥保留/清除、三种资源来源的真实求解与验真、直接 POST 绕过尝试和 token 重放拒绝。另检查了明暗主题及 375px ACP 布局。
-
-隔离测试的宿主权限/存储适配器不替代真实 NodeBB 会话与数据库；未执行现有论坛的完整登录、建号端到端测试，也未修改其配置或数据库。
 
 ## License
 
