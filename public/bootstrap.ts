@@ -6,7 +6,7 @@ declare function require(modules: string[], callback: (hooks: {
 }) => void): void;
 
 $(() => {
-  const moduleUrl = `${config.relative_path}/plugins/nodebb-plugin-cap-captcha/esm/client.js`;
+  const moduleUrl = `${config.relative_path}/plugins/@tasaed/nodebb-plugin-cap-captcha/esm/client.js`;
   let client: Promise<typeof Client> | undefined;
   const mount = async () => {
     if (!document.querySelector(".cap-captcha")) return;

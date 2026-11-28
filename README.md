@@ -28,8 +28,7 @@ pnpm build
 在 NodeBB 目录安装本地插件，然后在 ACP 启用 **Cap CAPTCHA**，重建资源并重启：
 
 ```sh
-npm install ../nodebb-plugin-cap-captcha
-node nodebb build
+npm install @tasaed/nodebb-plugin-cap-captcha
 ```
 
 ## ACP 配置
@@ -56,7 +55,7 @@ node nodebb build
 
 | 模式 | 加载方式 |
 | --- | --- |
-| 本地（默认） | 从插件的 `/plugins/nodebb-plugin-cap-captcha/esm/` 提供 widget、两种 WASM 和 pako |
+| 本地（默认） | 从插件的 `/plugins/@tasaed/nodebb-plugin-cap-captcha/esm/` 提供 widget、两种 WASM 和 pako |
 | jsDelivr | 从 jsDelivr 加载资源，版本与 `package.json` 中锁定的 Cap / WASM / pako 版本一致 |
 | 自定义 | 分别填写 widget ESM、Cap WASM、HashWX WASM、pako 脚本的 URL |
 

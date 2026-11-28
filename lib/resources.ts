@@ -26,7 +26,7 @@ export function getResources(settings: Settings, relativePath: string): Resource
       pako: `https://cdn.jsdelivr.net/npm/pako@${manifest.dependencies.pako}/dist/pako_inflate.min.js`
     };
   }
-  const base = `${relativePath}/plugins/nodebb-plugin-cap-captcha/esm/`;
+  const base = `${relativePath}/plugins/@tasaed/nodebb-plugin-cap-captcha/esm/`;
   return {
     widget: `${base}widget.js`,
     wasm: `${base}cap_wasm_bg.wasm`,

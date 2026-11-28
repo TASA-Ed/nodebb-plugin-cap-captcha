@@ -1,5 +1,5 @@
 {
-  "name": "nodebb-plugin-cap-captcha",
+  "name": "@tasaed/nodebb-plugin-cap-captcha",
   "version": "1.0.0",
   "description": "Cap CAPTCHA verification for NodeBB.",
   "license": "MIT",
