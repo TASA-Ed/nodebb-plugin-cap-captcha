@@ -1,0 +1,19 @@
+{
+  "id": "nodebb-plugin-cap-captcha",
+  "name": "Cap CAPTCHA",
+  "description": "Cap CAPTCHA verification for local login and registration",
+  "hooks": [
+    { "hook": "filter:login.build", "method": "addLoginWidget" },
+    { "hook": "filter:register.build", "method": "addRegisterWidget" },
+    { "hook": "filter:login.check", "method": "verifyLogin" },
+    { "hook": "filter:register.check", "method": "verifyRegister" },
+    { "hook": "static:app.load", "method": "init" },
+    { "hook": "filter:admin.header.build", "method": "addAdminNavigation" }
+  ],
+  "scripts": ["build/bootstrap.js"],
+  "modules": { "../admin/plugins/cap-captcha.js": "build/admin.js" },
+  "templates": "templates",
+  "staticDirs": { "esm": "build/public" },
+  "scss": ["public/scss/style.scss"],
+  "languages": "public/languages"
+}

@@ -1,0 +1,27 @@
+.cap-captcha-entry {
+  // Cap provides its own visible and accessible control label.
+  > label {
+    display: none;
+  }
+}
+
+.cap-captcha {
+  min-inline-size: 0;
+
+  cap-widget {
+    display: block;
+    inline-size: 100%;
+    min-block-size: 58px;
+    --cap-widget-width: 100%;
+    --cap-background: var(--bs-body-bg);
+    --cap-color: var(--bs-body-color);
+    --cap-border-color: var(--bs-border-color);
+    --cap-border-radius: var(--bs-border-radius);
+    --cap-checkbox-background: var(--bs-tertiary-bg);
+    --cap-checkbox-border: 1px solid var(--bs-secondary-color);
+    --cap-spinner-color: var(--bs-body-color);
+    --cap-spinner-background-color: var(--bs-secondary-bg);
+    --cap-focus-ring: var(--bs-primary);
+    --cap-font: inherit;
+  }
+}
