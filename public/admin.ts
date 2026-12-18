@@ -21,16 +21,22 @@ const saveErrors: Record<string, true> = {
   "[[cap-captcha:invalid-endpoint]]": true,
   "[[cap-captcha:invalid-resource-url]]": true,
   "[[cap-captcha:secret-required]]": true,
-  "[[cap-captcha:configuration-incomplete]]": true,
+  "[[cap-captcha:configuration-incomplete]]": true
 };
 
 function isAdminSettings(value: unknown): value is AdminSettings {
   if (!value || typeof value !== "object") return false;
   const data = value as Record<string, unknown>;
-  return typeof data.login === "boolean" && typeof data.register === "boolean" &&
-    typeof data.endpoint === "string" && typeof data.secretConfigured === "boolean" &&
-    (data.assetSource === "local" || data.assetSource === "jsdelivr" || data.assetSource === "custom") &&
-    resourceFields.every((field) => typeof data[field] === "string");
+  return (
+    typeof data.login === "boolean" &&
+    typeof data.register === "boolean" &&
+    typeof data.endpoint === "string" &&
+    typeof data.secretConfigured === "boolean" &&
+    (data.assetSource === "local" ||
+      data.assetSource === "jsdelivr" ||
+      data.assetSource === "custom") &&
+    resourceFields.every((field) => typeof data[field] === "string")
+  );
 }
 
 export function init(): void {
@@ -39,7 +45,8 @@ export function init(): void {
   const form = settingsForm;
   boundForms.add(form);
 
-  const input = (name: string): HTMLInputElement => form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
+  const input = (name: string): HTMLInputElement =>
+    form.querySelector<HTMLInputElement>(`input[name="${name}"]`)!;
   const save = document.querySelector<HTMLButtonElement>('button[form="cap-captcha-settings"]')!;
   const custom = form.querySelector<HTMLFieldSetElement>("#cap-custom-resources")!;
   const fieldsets = form.querySelectorAll<HTMLFieldSetElement>("fieldset");
@@ -53,7 +60,8 @@ export function init(): void {
   let saving = false;
 
   const updateCustom = () => {
-    const active = form.querySelector<HTMLInputElement>('input[name="assetSource"]:checked')!.value === "custom";
+    const active =
+      form.querySelector<HTMLInputElement>('input[name="assetSource"]:checked')!.value === "custom";
     custom.hidden = !active;
     custom.disabled = saving || !active;
   };
@@ -87,16 +95,19 @@ export function init(): void {
       endpoint: input("endpoint").value,
       secret: input("secret").value,
       clearSecret: input("clearSecret").checked,
-      assetSource: form.querySelector<HTMLInputElement>('input[name="assetSource"]:checked')!.value as AssetSource,
+      assetSource: form.querySelector<HTMLInputElement>('input[name="assetSource"]:checked')!
+        .value as AssetSource,
       widgetUrl: input("widgetUrl").value,
       wasmUrl: input("wasmUrl").value,
       hashwxUrl: input("hashwxUrl").value,
-      pakoUrl: input("pakoUrl").value,
+      pakoUrl: input("pakoUrl").value
     };
     saving = true;
     save.disabled = true;
     form.setAttribute("aria-busy", "true");
-    fieldsets.forEach((fieldset) => { fieldset.disabled = true; });
+    fieldsets.forEach((fieldset) => {
+      fieldset.disabled = true;
+    });
     status.textContent = pendingMessage;
     let failed = false;
 
@@ -112,7 +123,9 @@ export function init(): void {
       input("register").checked = data.register;
       input("endpoint").value = data.endpoint;
       for (const field of resourceFields) input(field).value = data[field];
-      form.querySelector<HTMLInputElement>(`input[name="assetSource"][value="${data.assetSource}"]`)!.checked = true;
+      form.querySelector<HTMLInputElement>(
+        `input[name="assetSource"][value="${data.assetSource}"]`
+      )!.checked = true;
       input("secret").value = "";
       input("clearSecret").checked = false;
       configured.hidden = !data.secretConfigured;
@@ -121,12 +134,18 @@ export function init(): void {
       alerts.success(savedMessage);
     } catch (err) {
       let message = fallbackError;
-      const errMsg = err && typeof err === "object" && "message" in err && typeof err.message === "string"
-        ? err.message : undefined;
+      const errMsg =
+        err && typeof err === "object" && "message" in err && typeof err.message === "string"
+          ? err.message
+          : undefined;
       if (errMsg && Object.hasOwn(saveErrors, errMsg)) {
         message = await translate(errMsg);
-        const invalidField = errMsg === "[[cap-captcha:invalid-endpoint]]" ? "endpoint" :
-          errMsg === "[[cap-captcha:secret-required]]" ? "secret" : undefined;
+        const invalidField =
+          errMsg === "[[cap-captcha:invalid-endpoint]]"
+            ? "endpoint"
+            : errMsg === "[[cap-captcha:secret-required]]"
+              ? "secret"
+              : undefined;
         if (invalidField) {
           input(invalidField).setAttribute("aria-invalid", "true");
           input(invalidField).setCustomValidity(message);
@@ -139,7 +158,9 @@ export function init(): void {
       saving = false;
       save.disabled = false;
       form.removeAttribute("aria-busy");
-      fieldsets.forEach((fieldset) => { fieldset.disabled = false; });
+      fieldsets.forEach((fieldset) => {
+        fieldset.disabled = false;
+      });
       updateCustom();
       if (failed) {
         status.textContent = "";

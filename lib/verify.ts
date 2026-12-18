@@ -3,7 +3,7 @@ import { loadSettings, normalizeEndpoint } from "./settings.js";
 
 async function verify<T extends { userData: Record<string, unknown> }>(
   data: T,
-  action: "login" | "register",
+  action: "login" | "register"
 ): Promise<T> {
   let settings;
   try {
@@ -50,7 +50,7 @@ async function verify<T extends { userData: Record<string, unknown> }>(
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ secret: settings.secret, response: token }),
       signal: AbortSignal.timeout(5000),
-      redirect: "error",
+      redirect: "error"
     });
     if (response.status >= 400 && response.status < 500) {
       // capd returns 4xx for expired, invalid, or already consumed tokens.
@@ -72,10 +72,14 @@ async function verify<T extends { userData: Record<string, unknown> }>(
   return data;
 }
 
-export async function verifyLogin<T extends { userData: Record<string, unknown> }>(data: T): Promise<T> {
+export async function verifyLogin<T extends { userData: Record<string, unknown> }>(
+  data: T
+): Promise<T> {
   return verify(data, "login");
 }
 
-export async function verifyRegister<T extends { userData: Record<string, unknown> }>(data: T): Promise<T> {
+export async function verifyRegister<T extends { userData: Record<string, unknown> }>(
+  data: T
+): Promise<T> {
   return verify(data, "register");
 }

@@ -22,9 +22,17 @@ interface BuildData {
 }
 
 function escapeAttribute(value: string): string {
-  return value.replace(/[&<>"']/g, (char) => ({
-    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-  })[char]!);
+  return value.replace(
+    /[&<>"']/g,
+    (char) =>
+      ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      })[char]!
+  );
 }
 
 async function addWidget(data: BuildData, page: "login" | "register"): Promise<BuildData> {
@@ -34,16 +42,18 @@ async function addWidget(data: BuildData, page: "login" | "register"): Promise<B
     throw new Error("[[cap-captcha:configuration-incomplete]]");
   }
   const resources = getResources(settings, String(nconf.get("relative_path") ?? ""));
-  const language = data.req.query.lang ||
-    (data.res.locals.config ?? await user.getSettings(data.req.uid)).userLang;
+  const language =
+    data.req.query.lang ||
+    (data.res.locals.config ?? (await user.getSettings(data.req.uid))).userLang;
   // NodeBB inserts entry HTML verbatim; only the entry label goes through tx().
   const [loadError, required, noscript] = await Promise.all(
-    ["load-error", "required", "noscript"].map(key =>
-      translator.translate(`[[cap-captcha:${key}]]`, language).then(escapeAttribute)),
+    ["load-error", "required", "noscript"].map((key) =>
+      translator.translate(`[[cap-captcha:${key}]]`, language).then(escapeAttribute)
+    )
   );
   const id = `cap-captcha-${page}`;
   const key = page === "login" ? "loginFormEntry" : "regFormEntry";
-  const entries = data.templateData[key] ??= [];
+  const entries = (data.templateData[key] ??= []);
   entries.push({
     label: "cap-captcha:label",
     inputId: id,

@@ -53,11 +53,11 @@ npm install @tasaed/nodebb-plugin-cap-captcha
 
 ## 资源来源 / CDN
 
-| 模式 | 加载方式 |
-| --- | --- |
+| 模式         | 加载方式                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------- |
 | 本地（默认） | 从插件的 `/plugins/@tasaed/nodebb-plugin-cap-captcha/esm/` 提供 widget、两种 WASM 和 pako |
-| jsDelivr | 从 jsDelivr 加载资源，版本与 `package.json` 中锁定的 Cap / WASM / pako 版本一致 |
-| 自定义 | 分别填写 widget ESM、Cap WASM、HashWX WASM、pako 脚本的 URL |
+| jsDelivr     | 从 jsDelivr 加载资源，版本与 `package.json` 中锁定的 Cap / WASM / pako 版本一致           |
+| 自定义       | 分别填写 widget ESM、Cap WASM、HashWX WASM、pako 脚本的 URL                               |
 
 CDN 只影响静态资源，**不改变 Cap API endpoint 或服务端验真地址**。插件的轻量集成代码仍由 NodeBB 提供。
 

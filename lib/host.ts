@@ -16,7 +16,7 @@ interface RouteHelpers {
     router: Router,
     path: string,
     middleware: RequestHandler[],
-    controller: RequestHandler,
+    controller: RequestHandler
   ): void;
   tryRoute(controller: RequestHandler): RequestHandler;
 }
@@ -35,7 +35,7 @@ export const routeHelpers = host.require("./src/routes/helpers") as RouteHelpers
 export const translator = host.require("./src/translator") as {
   translate(text: string, language: string): Promise<string>;
 };
- export const user = host.require("./src/user") as {
-   getSettings(uid: number): Promise<{ userLang: string }>;
+export const user = host.require("./src/user") as {
+  getSettings(uid: number): Promise<{ userLang: string }>;
   isAdministrator(uid: number): Promise<boolean>;
- };
+};

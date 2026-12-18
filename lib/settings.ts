@@ -51,7 +51,8 @@ function normalizeUrl(value: string, endpoint: boolean): string {
   }
   if (
     !["http:", "https:"].includes(url.protocol) ||
-    url.username || url.password ||
+    url.username ||
+    url.password ||
     (relative && url.pathname.startsWith("//")) ||
     (endpoint && (input.includes("?") || input.includes("#")))
   ) {
@@ -68,17 +69,20 @@ export function normalizeEndpoint(value: string): string {
 }
 
 export async function loadSettings(): Promise<Settings> {
-  const stored = await meta.settings.get("cap-captcha") ?? {};
+  const stored = (await meta.settings.get("cap-captcha")) ?? {};
   return {
     login: readSwitch(stored.login),
     register: readSwitch(stored.register),
     endpoint: readString(stored.endpoint),
     secret: readString(stored.secret),
-    assetSource: stored.assetSource === "jsdelivr" || stored.assetSource === "custom" ? stored.assetSource : "local",
+    assetSource:
+      stored.assetSource === "jsdelivr" || stored.assetSource === "custom"
+        ? stored.assetSource
+        : "local",
     widgetUrl: readString(stored.widgetUrl),
     wasmUrl: readString(stored.wasmUrl),
     hashwxUrl: readString(stored.hashwxUrl),
-    pakoUrl: readString(stored.pakoUrl),
+    pakoUrl: readString(stored.pakoUrl)
   };
 }
 
@@ -97,7 +101,8 @@ export async function saveSettings(input: unknown): Promise<AdminSettings> {
   }
   const values = input as Record<string, unknown>;
   if (
-    typeof values.login !== "boolean" || typeof values.register !== "boolean" ||
+    typeof values.login !== "boolean" ||
+    typeof values.register !== "boolean" ||
     typeof values.endpoint !== "string" ||
     !["local", "jsdelivr", "custom"].includes(values.assetSource as string) ||
     resourceFields.some((field) => typeof values[field] !== "string") ||
@@ -121,7 +126,7 @@ export async function saveSettings(input: unknown): Promise<AdminSettings> {
     widgetUrl: normalizeUrl(values.widgetUrl as string, false),
     wasmUrl: normalizeUrl(values.wasmUrl as string, false),
     hashwxUrl: normalizeUrl(values.hashwxUrl as string, false),
-    pakoUrl: normalizeUrl(values.pakoUrl as string, false),
+    pakoUrl: normalizeUrl(values.pakoUrl as string, false)
   };
   if (settings.assetSource === "custom" && resourceFields.some((field) => !settings[field])) {
     throw new SettingsError("invalid-resource-url");

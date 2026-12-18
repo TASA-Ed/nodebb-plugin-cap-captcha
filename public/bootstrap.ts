@@ -1,9 +1,10 @@
 import type * as Client from "./client";
 
 declare const config: { relative_path: string };
-declare function require(modules: string[], callback: (hooks: {
-  on(name: string, callback: () => void): void;
-}) => void): void;
+declare function require(
+  modules: string[],
+  callback: (hooks: { on(name: string, callback: () => void): void }) => void
+): void;
 
 $(() => {
   const moduleUrl = `${config.relative_path}/plugins/@tasaed/nodebb-plugin-cap-captcha/esm/client.js`;
@@ -25,7 +26,9 @@ $(() => {
     }
   };
   require(["hooks"], (hooks) => {
-    hooks.on("action:ajaxify.end", () => { void mount(); });
+    hooks.on("action:ajaxify.end", () => {
+      void mount();
+    });
     void mount();
   });
 });

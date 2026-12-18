@@ -1,14 +1,12 @@
 {
   "name": "@tasaed/nodebb-plugin-cap-captcha",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Cap CAPTCHA verification for NodeBB.",
   "license": "MIT",
   "author": "TASA-Ed Studio",
   "contributors": [
     "ccd2s <tasaedem@outlook.com>"
   ],
-  "type": "module",
-  "main": "./build/index.js",
   "files": [
     "build",
     "public",
@@ -18,9 +16,8 @@
     "README.md",
     "LICENSE"
   ],
-  "engines": {
-    "node": ">=22.12.0"
-  },
+  "type": "module",
+  "main": "./build/index.js",
   "scripts": {
     "dev": "rolldown -c ./rolldown.config.ts --watch",
     "build": "rolldown -c ./rolldown.config.ts && pnpm typecheck",
@@ -32,6 +29,11 @@
     "fmt:check": "oxfmt --check",
     "prepack": "pnpm build"
   },
+  "dependencies": {
+    "@cap.js/wasm": "0.0.8",
+    "cap-widget": "0.1.69",
+    "pako": "2.1.0"
+  },
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/jquery": "^4.0.1",
@@ -40,14 +42,12 @@
     "oxlint": "^1.98.0",
     "rolldown": "^1.5.1",
     "tsx": "^4.23.16",
-    "typescript": "^7.0.2"
+    "typescript": "^7.1.2"
+  },
+  "engines": {
+    "node": ">=22.12.0"
   },
   "nbbpm": {
     "compatibility": "^4.14.0"
-  },
-  "dependencies": {
-    "@cap.js/wasm": "0.0.8",
-    "cap-widget": "0.1.68",
-    "pako": "2.1.0"
   }
 }

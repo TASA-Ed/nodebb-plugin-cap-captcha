@@ -32,16 +32,27 @@ export async function mount(): Promise<void> {
     };
 
     // NodeBB's click handlers use ajaxSubmit, bypassing native required validation.
-    form.addEventListener("click", (event) => {
-      if (event.target instanceof Element && event.target.closest('button[type="submit"], input[type="submit"]')) {
-        guard(event);
-      }
-    }, true);
+    form.addEventListener(
+      "click",
+      (event) => {
+        if (
+          event.target instanceof Element &&
+          event.target.closest('button[type="submit"], input[type="submit"]')
+        ) {
+          guard(event);
+        }
+      },
+      true
+    );
     form.addEventListener("submit", guard, true);
-    widget.addEventListener("invalid", () => { showRequired(); });
+    widget.addEventListener("invalid", () => {
+      showRequired();
+    });
     widget.addEventListener("solve", clearError);
     widget.addEventListener("reset", clearError);
-    form.addEventListener("reset", () => { widget.reset(); });
+    form.addEventListener("reset", () => {
+      widget.reset();
+    });
 
     // AJAX errors can consume a one-use token. Keep it through serialization, then reset.
     $(form).on("form-submit-notify.capCaptcha", () => {
