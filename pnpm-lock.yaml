@@ -12,8 +12,8 @@ importers:
         specifier: 0.0.8
         version: 0.0.8
       cap-widget:
-        specifier: 0.1.70
-        version: 0.1.70
+        specifier: 0.1.71
+        version: 0.1.71
       pako:
         specifier: 2.1.0
         version: 2.1.0
@@ -37,8 +37,8 @@ importers:
         specifier: ^1.6.0
         version: 1.6.0
       tsx:
-        specifier: ^4.23.16
-        version: 4.23.16
+        specifier: ^4.23.18
+        version: 4.23.18
       typescript:
         specifier: ^7.1.2
         version: 7.1.2
@@ -714,8 +714,8 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  cap-widget@0.1.70:
-    resolution: {integrity: sha512-8r87PMOFV87apKKoaJ1galjJlL4SVy5XTRn//efNxZqbAkv8WGCYXpuCZHe6rL3liGV0YCtkENfzUa64TqEHUw==}
+  cap-widget@0.1.71:
+    resolution: {integrity: sha512-StvmIhIptz/Pv2jHCKchMdpAGG3n8KRg08p7lx8qVOUbnZTbrnRyiaDo3KHbMC9EPlo/Tu4AVoCLIMIqcu905g==}
 
   esbuild@0.28.2:
     resolution: {integrity: sha512-HKVLS8dvII+xoKW9kmqxbRKrnWEXfJJr/FZhhJmiqIB0e053QNYFqOBouTMO/k5sID4MvCiUCvv8b9M4h32wIA==}
@@ -768,8 +768,8 @@ packages:
     resolution: {integrity: sha512-jBrmx4lYmaC9k/mgPbylxs7kBUxHtD8256up+HjLaDFfXScKJQyil+SWXSvhAtT7XHo+yTVlpB81PGmHP8oLSQ==}
     engines: {node: ^20.0.0 || >=22.0.0}
 
-  tsx@4.23.16:
-    resolution: {integrity: sha512-AdAQF29QXfohymtFo7DAJVTfkiWrfPNVxlfs0vrS9Sly/FZfPBJRG308k51LNHY6lxPCdjIlxKwCGVY2kyqmKA==}
+  tsx@4.23.18:
+    resolution: {integrity: sha512-nnoZb/d0N0Ix36f3lezKPIpiT2LGhUkEHuxApoHhHr4O6qujuljcjdTKmkqPFUAUABUn5pT0BArUZVPMKDK5Wg==}
     engines: {node: '>=18.0.0'}
     hasBin: true
 
@@ -1137,7 +1137,7 @@ snapshots:
   '@typescript/typescript-win32-x64@7.1.2':
     optional: true
 
-  cap-widget@0.1.70: {}
+  cap-widget@0.1.71: {}
 
   esbuild@0.28.2:
     optionalDependencies:
@@ -1243,7 +1243,7 @@ snapshots:
 
   tinypool@2.2.0: {}
 
-  tsx@4.23.16:
+  tsx@4.23.18:
     dependencies:
       esbuild: 0.28.2
     optionalDependencies:

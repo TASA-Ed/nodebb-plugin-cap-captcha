@@ -1,6 +1,6 @@
 {
   "name": "@tasaed/nodebb-plugin-cap-captcha",
-  "version": "1.0.4",
+  "version": "1.0.5",
   "description": "Cap CAPTCHA verification for NodeBB.",
   "license": "MIT",
   "author": "TASA-Ed Studio",
@@ -31,7 +31,7 @@
   },
   "dependencies": {
     "@cap.js/wasm": "0.0.8",
-    "cap-widget": "0.1.70",
+    "cap-widget": "0.1.71",
     "pako": "2.1.0"
   },
   "devDependencies": {
@@ -41,7 +41,7 @@
     "oxfmt": "^0.85.0",
     "oxlint": "^1.100.0",
     "rolldown": "^1.6.0",
-    "tsx": "^4.23.16",
+    "tsx": "^4.23.18",
     "typescript": "^7.1.2"
   },
   "engines": {
